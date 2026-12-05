@@ -29,7 +29,8 @@ CH_FACTORY_REGISTER(ChContactMaterialCompositionStrategy);
 // -----------------------------------------------------------------------------
 
 ChContactMaterial::ChContactMaterial()
-    : static_friction(0.6f), sliding_friction(0.6f), rolling_friction(0), spinning_friction(0), restitution(0.4f) {}
+    : static_friction(0.6f), sliding_friction(0.6f), rolling_friction(0), spinning_friction(0), restitution(0.4f),
+      impose_friction(false){} ///< Impose the static_friction and sliding_friction over other materials. //<vs_dsphchanges>: Initialise to false
 
 ChContactMaterial::ChContactMaterial(const ChContactMaterial& other) {
     static_friction = other.static_friction;
@@ -37,6 +38,7 @@ ChContactMaterial::ChContactMaterial(const ChContactMaterial& other) {
     rolling_friction = other.rolling_friction;
     spinning_friction = other.spinning_friction;
     restitution = other.restitution;
+    impose_friction = other.impose_friction; ///< Impose the static_friction and sliding_friction over other materials. //<vs_dsphchanges>: Copy value from other
 }
 
 void ChContactMaterial::SetFriction(float val) {

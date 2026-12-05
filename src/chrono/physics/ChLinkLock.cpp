@@ -90,6 +90,16 @@ ChLinkLock::~ChLinkLock() {}
 ////         auto my_force = chrono_types::make_unique<ChLinkForce>();
 ////         my_joint->SetForce_X(std::move(my_force));
 
+//<vs_dsphchanges_ini>: Enable Set rotational and translational force
+void ChLinkLock::SetForce_R(std::unique_ptr<ChLinkForce>&& force) {
+    force_R = std::move(force);
+}
+
+void ChLinkLock::SetForce_D(std::unique_ptr<ChLinkForce>&& force) {
+    force_D = std::move(force);
+}
+//<vs_dsphchanges_end>: Enable Set rotational and translational force
+
 /*
 void ChLinkLock::SetForce_D(std::unique_ptr<ChLinkForce>&& force) {
     force_D = std::move(force);

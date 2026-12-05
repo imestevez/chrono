@@ -183,12 +183,12 @@ class ChApi ChLinkTSDA : public ChLink {
     /// Initialize the spring, specifying the two bodies to be connected, the location of the two anchor points of each
     /// body (each expressed in body or absolute coordinates). Unless SetRestLength() is explicitly called, the TSDA
     /// rest length is calculated from the initial configuration.
-    void Initialize(std::shared_ptr<ChBody> body1,  ///< first body to link
+    virtual void Initialize(std::shared_ptr<ChBody> body1,  ///< first body to link
                     std::shared_ptr<ChBody> body2,  ///< second body to link
                     bool local,                     ///< if true, point locations are relative to bodies
                     const ChVector3d& loc1,         ///< point on 1st body (rel. or abs., see flag above)
                     const ChVector3d& loc2          ///< point on 2nd body (rel. or abs., see flag above)
-    );
+    ); //<vs_dsphchanges>: Add virtual to override it in ChLinkCoulombDamping
 
     /// Method to allow serialization of transient data to archives.
     virtual void ArchiveOut(ChArchiveOut& archive_out) override;
@@ -196,7 +196,7 @@ class ChApi ChLinkTSDA : public ChLink {
     /// Method to allow deserialization of transient data from archives.
     virtual void ArchiveIn(ChArchiveIn& archive_in) override;
 
-  private:
+  protected: //<vs_dsphchanges>: Allow hierarchy for ChLinkCoulombDamping
     virtual void Update(double time, bool update_assets) override;
 
     virtual unsigned int GetNumCoordsPosLevel() override { return m_nstates; }
@@ -266,11 +266,11 @@ class ChApi ChLinkTSDA : public ChLink {
     };
 
     /// Compute generalized forces Q given the packed states and state derivatives.
-    void ComputeQ(double time,                  ///< current time
+    virtual void ComputeQ(double time,          ///< current time
                   const ChState& state_x,       ///< state position to evaluate Q
                   const ChStateDelta& state_w,  ///< state speed to evaluate Q
                   ChVectorDynamic<>& Qforce     ///< output forcing vector
-    );
+    ); //<vs_dsphchanges>: Add virtual to override it in ChLinkCoulombDamping
 
     /// Create the Jacobian matrices, allocate space, associate variables.
     void CreateJacobianMatrices();

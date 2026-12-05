@@ -179,7 +179,7 @@ void ChElementBeamEuler::ComputeNodalMass() {
 
 void ChElementBeamEuler::ComputeStiffnessMatrix() {
     assert(section);
-
+    double AxRigMul = this->section->GetAxialRigidMul(); //<vs_dsphchanges>: add a multiplier for the axial rigidity
     double EA = this->section->GetAxialRigidity();
     double EIyy = this->section->GetBendingRigidityY();
     double EIzz = this->section->GetBendingRigidityZ();
@@ -209,7 +209,7 @@ void ChElementBeamEuler::ComputeStiffnessMatrix() {
     double l_xy = 1 + 3 * om_xy;
     double e_xy = 1 - 6 * om_xy;
 
-    double k_u = EA / h;
+    double k_u = AxRigMul * EA / h; //<vs_dsphchanges>: add a multiplier for the axial rigidity
     double k_f = GJ / h;
 
     double k_w = 12 * EIyy / (u_xz * h * h * h);

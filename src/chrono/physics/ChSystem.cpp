@@ -71,6 +71,7 @@ ChSystem::ChSystem(const std::string& name)
       nthreads_eigen(1),
       nthreads_collision(1),
       applied_forces_current(false) {
+    printf("*** Executing Chrono v%s.14 (03-06-2025)\n",CHRONO_VERSION);  //<vs_dsphchanges>: Show internal version
     assembly.system = this;
 
     // Set default collision envelope and margin

@@ -171,6 +171,7 @@ set(Chrono_physics_links_SOURCES
     physics/ChLinkDistance.cpp
     physics/ChLinkMarkers.cpp
     physics/ChLinkBushing.cpp
+    physics/ChLinkCoulombDamping.cpp #<vs_dsphchanges>
     physics/ChLinkLock.cpp
     physics/ChLinkLockBrake.cpp
     physics/ChLinkLockGear.cpp
@@ -207,6 +208,7 @@ set(Chrono_physics_links_HEADERS
     physics/ChLink.h
     physics/ChLinksAll.h
     physics/ChLinkBushing.h
+    physics/ChLinkCoulombDamping.h #<vs_dsphchanges>
     physics/ChLinkDistance.h
     physics/ChLinkForce.h
     physics/ChLinkMarkers.h
@@ -490,6 +492,8 @@ set(Chrono_fea_constraints_SOURCES
     fea/ChLinkNodeNode.cpp
     fea/ChLinkNodeFace.cpp
     fea/ChLinkBeamIGAFrame.cpp
+    fea/ChLinkNodeRotFrame.cpp #<vs_dsphchanges>
+    fea/ChLinkNodeHinge.cpp #<vs_dsphchanges>
     )
 set(Chrono_fea_constraints_HEADERS
     fea/ChLinkNodeFrame.h
@@ -497,6 +501,8 @@ set(Chrono_fea_constraints_HEADERS
     fea/ChLinkNodeNode.h
     fea/ChLinkNodeFace.h
     fea/ChLinkBeamIGAFrame.h
+    fea/ChLinkNodeRotFrame.h #<vs_dsphchanges>
+    fea/ChLinkNodeHinge.h #<vs_dsphchanges>
     )
 source_group(fea\\constraints FILES ${Chrono_fea_constraints_SOURCES} ${Chrono_fea_constraints_HEADERS})
 

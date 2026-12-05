@@ -269,8 +269,11 @@ std::shared_ptr<ChTriangleMeshConnected> ChTriangleMeshConnected::CreateFromWave
 }
 
 bool ChTriangleMeshConnected::LoadWavefrontMesh(const std::string& filename, bool load_normals, bool load_uv) {
-    assert(filesystem::path(filename).is_file());
-
+    //<vs_dsphchanges_ini>: Avoids assertion
+    // assert(filesystem::path(filename).is_file());
+    if (!filesystem::path(filename).is_file())
+        return false;
+    //<vs_dsphchanges_end>
     std::vector<tinyobj::shape_t> shapes;
     tinyobj::attrib_t att;
     std::vector<tinyobj::material_t> materials;

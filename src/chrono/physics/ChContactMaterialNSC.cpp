@@ -96,8 +96,19 @@ ChContactMaterialCompositeNSC::ChContactMaterialCompositeNSC()
 ChContactMaterialCompositeNSC::ChContactMaterialCompositeNSC(ChContactMaterialCompositionStrategy* strategy,
                                                              std::shared_ptr<ChContactMaterialNSC> mat1,
                                                              std::shared_ptr<ChContactMaterialNSC> mat2) {
-    static_friction = strategy->CombineFriction(mat1->static_friction, mat2->static_friction);
-    sliding_friction = strategy->CombineFriction(mat1->sliding_friction, mat2->sliding_friction);
+    
+    //<vs_dsphchanges_ini>: Imposed kfric and sfric 
+    if (mat1->impose_friction && !mat2->impose_friction) {
+        static_friction = mat1->static_friction;
+        sliding_friction = mat1->sliding_friction;
+    } else if (!mat1->impose_friction && mat2->impose_friction) {
+        static_friction = mat2->static_friction;
+        sliding_friction = mat2->sliding_friction;
+    } else {
+        static_friction = strategy->CombineFriction(mat1->static_friction, mat2->static_friction);
+        sliding_friction = strategy->CombineFriction(mat1->sliding_friction, mat2->sliding_friction);
+    }
+    //<vs_dsphchanges_end>
     restitution = strategy->CombineRestitution(mat1->restitution, mat2->restitution);
     cohesion = strategy->CombineCohesion(mat1->cohesion, mat2->cohesion);
     dampingf = strategy->CombineDamping(mat1->dampingf, mat2->dampingf);

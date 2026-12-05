@@ -33,8 +33,9 @@ class ChApi ChBeamSectionEuler : public ChBeamSection {
     ChBeamSectionEuler()
         : rdamping_beta(0.01),      // default Rayleigh beta damping.
           rdamping_alpha(0),        // default Rayleigh alpha damping.
-          JzzJyy_factor(1. / 500.)  // default tiny rotational inertia of section on Y and Z to avoid singular mass
-    {}
+          JzzJyy_factor(1. / 500.), // default tiny rotational inertia of section on Y and Z to avoid singular mass
+          AxRigMul(1) {}            //<vs_dsphchanges>: add a multiplier for the axial rigidity
+    
     virtual ~ChBeamSectionEuler() {}
 
     // STIFFNESS INTERFACE
@@ -135,6 +136,12 @@ class ChApi ChBeamSectionEuler : public ChBeamSection {
     void SetArtificialJyyJzzFactor(double mf) { JzzJyy_factor = mf; }
     double GetArtificialJyyJzzFactor() { return JzzJyy_factor; }
 
+    //<vs_dsphchanges_ini>: add a multiplier for the axial rigidity
+    /// Establishes a multiplier for the axial rigidity to avoid the compressibility
+    void SetAxialRigidMul(const double a) { AxRigMul=a;} 
+    double GetAxialRigidMul(){ return(AxRigMul);} 
+    //<vs_dsphchanges_end>: add a multiplier for the axial rigidity
+
     // DAMPING INTERFACE
 
     /// Set the "alpha" Rayleigh damping ratio,
@@ -173,6 +180,7 @@ class ChApi ChBeamSectionEuler : public ChBeamSection {
     double rdamping_beta;
     double rdamping_alpha;
     double JzzJyy_factor;
+    double AxRigMul; //<vs_dsphchanges>: add a multiplier for the axial rigidity
 };
 
 /// Basic section of an Euler-Bernoulli beam in 3D, for a homogeneous density

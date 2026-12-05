@@ -34,5 +34,6 @@
 #include "chrono/physics/ChLinkRSDA.h"
 #include "chrono/physics/ChLinkLockTrajectory.h"
 #include "chrono/physics/ChLinkUniversal.h"
+#include "chrono/physics/ChLinkCoulombDamping.h" //<vs_dsphchanges>: add reference for Coulomb damping
 
 #endif

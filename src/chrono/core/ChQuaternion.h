@@ -1078,12 +1078,13 @@ inline void ChQuaternion<Real>::GetAngleAxis(Real& angle, ChVector3<Real>& axis)
         axis.z() = 0;  // m_data[3] * 2.0;
     }
     // Ensure that angle is always in  [-PI...PI] range
-    auto PI = static_cast<Real>(CH_PI);
-    if (angle > PI) {
-        angle -= 2 * PI;
-    } else if (angle < -PI) {
-        angle += 2 * PI;
-    }
+    //<vs_dsphchanges_ini> : Avoid error by duplicated PI
+    auto PI_Ch = static_cast<Real>(CH_PI);
+    if (angle > PI_Ch) {
+        angle -= 2 * PI_Ch;
+    } else if (angle < -PI_Ch) {
+        angle += 2 * PI_Ch;
+    }//<vs_dsphchanges_end>
 }
 
 template <class Real>

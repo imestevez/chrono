@@ -44,6 +44,9 @@ class ChApi ChLinkLock : public ChLinkMarkers {
     /// "Virtual" copy constructor (covariant return type).
     virtual ChLinkLock* Clone() const override { return new ChLinkLock(*this); }
 
+    void SetForce_R(std::unique_ptr<ChLinkForce>&& force);//<vs_dsphchanges>: Enable Set rotational force
+    void SetForce_D(std::unique_ptr<ChLinkForce>&& force);//<vs_dsphchanges>: Enable Set translational force
+
     /// Enable/disable all constraints of the link.
     virtual void SetDisabled(bool mdis) override;
 

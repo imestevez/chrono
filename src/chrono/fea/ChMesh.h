@@ -44,7 +44,8 @@ class ChApi ChMesh : public ChIndexedNodes {
           automatic_gravity_load(true),
           num_points_gravity(1),
           ncalls_internal_forces(0),
-          ncalls_KRMload(0) {}
+          ncalls_KRMload(0),
+          Gravity(ChVector3d(0)){}   //<vs_dsphchanges>
     ChMesh(const ChMesh& other);
     ~ChMesh() {}
 
@@ -59,6 +60,9 @@ class ChApi ChMesh : public ChIndexedNodes {
 
     void ClearNodes();
     void ClearElements();
+    //<vs_dsphchanges_ini>
+    void SetGravity(ChVector3d g){Gravity=g; automatic_gravity_load=true;}
+    //<vs_dsphchanges_end>
 
     /// Get the array of nodes of this mesh.
     const std::vector<std::shared_ptr<ChNodeFEAbase>>& GetNodes() const { return vnodes; }
@@ -275,6 +279,9 @@ class ChApi ChMesh : public ChIndexedNodes {
     ///   - Precompute auxiliary data, such as (local) stiffness matrices Kl, if any, for each element.
     /// </pre>
     virtual void SetupInitial() override;
+    //<vs_dsphchanges_ini>
+    ChVector3d Gravity;         //-Gravity acceleration to apply when automatic_gravity_load is enabled
+    //<vs_dsphchanges_end>
 
     std::vector<std::shared_ptr<ChNodeFEAbase>> vnodes;     ///<  nodes
     std::vector<std::shared_ptr<ChElementBase>> velements;  ///<  elements

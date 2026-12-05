@@ -8,7 +8,7 @@
 # Optionally enable building the various programs
 #-----------------------------------------------------------------------------
 
-option(BUILD_DEMOS "Build demo programs" ON)
+option(BUILD_DEMOS "Build demo programs" OFF)#<vs_dsphchanges>: Disables demo generation
 option(BUILD_BENCHMARKING "Build benchmark tests" OFF)
 
 #-----------------------------------------------------------------------------
@@ -55,7 +55,7 @@ endif()
 #-----------------------------------------------------------------------------
 
 # This is a hack -- look for a more robust solution
-set(CH_CXX14 FALSE)
+set(CH_CXX14 TRUE)  #<vs_dsphchanges>
 set(CH_CXX17 FALSE)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU")
@@ -96,6 +96,7 @@ if(NOT CH_CXX14)
    return()
 endif()
 
+set(CH_CXX17 FALSE) #<vs_dsphchanges>
 message(STATUS "C++14 compiler support:  ${CH_CXX14}")
 message(STATUS "C++17 compiler support:  ${CH_CXX17}")
 
@@ -164,7 +165,7 @@ endif()
 # SSE / AVX / FMA / NEON support
 #-----------------------------------------------------------------------------
 
-option(CH_USE_SIMD "Enable use of SIMD if supported (SSE, AVX, NEON)" ON)
+option(CH_USE_SIMD "Enable use of SIMD if supported (SSE, AVX, NEON)" OFF) # <vs_dsphchanges>: Turn off to disable SIMD level support by default
 
 if(CH_USE_SIMD)
    find_package(SIMD)

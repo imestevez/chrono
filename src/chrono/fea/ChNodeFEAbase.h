@@ -30,7 +30,9 @@ class ChMesh;
 /// Derived classes must implement specialized versions.
 class ChApi ChNodeFEAbase : public virtual ChNodeBase {
   public:
-    ChNodeFEAbase() {}
+    //<vs_dsphchanges_ini>: Initialise the reference 
+    ChNodeFEAbase():g_ref(UINT_MAX) {}
+    //<vs_dsphchanges_end>: Initialise the reference 
 
     /// Set the rest position as the actual position.
     virtual void Relax() = 0;
@@ -51,6 +53,13 @@ class ChApi ChNodeFEAbase : public virtual ChNodeBase {
     /// Gets the global index of the node
     virtual unsigned int GetIndex() { return g_index; }
 
+    //<vs_dsphchanges_ini>: Add a reference to find nodes
+    /// Sets the global reference of the node
+    virtual void SetRef(unsigned int mref) { g_ref = mref; }
+
+    /// Gets the global reference of the node
+    virtual unsigned int GetRef() { return g_ref; }
+    //<vs_dsphchanges_end>: Add a reference to find nodes
     /// Initial setup.
     virtual void SetupInitial(ChSystem* system) {}
 
@@ -58,6 +67,9 @@ class ChApi ChNodeFEAbase : public virtual ChNodeBase {
 
   protected:
     unsigned int g_index;  ///< global node index
+    //<vs_dsphchanges_ini>: Add a reference to find nodes
+    unsigned int g_ref;    ///< global node reference
+    //<vs_dsphchanges_end>: Add a reference to find nodes
 };
 
 /// @} fea_nodes

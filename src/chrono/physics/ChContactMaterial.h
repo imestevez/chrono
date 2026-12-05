@@ -81,6 +81,11 @@ class ChApi ChContactMaterial {
     /// Get the coefficient of restitution.
     float GetRestitution() const { return restitution; }
 
+    //<vs_dsphchanges_ini>
+    /// Set/Get if this material will impose its friction coefficients
+    bool GetImposeFric() const { return impose_friction; }
+    void SetImposeFric(bool val) { impose_friction = val; }
+    //<vs_dsphchanges_end>
     /// Method to allow serialization of transient data to archives.
     virtual void ArchiveOut(ChArchiveOut& archive_out);
 
@@ -96,6 +101,7 @@ class ChApi ChContactMaterial {
     float rolling_friction;   ///< rolling coefficient of friction
     float spinning_friction;  ///< spinning coefficient of friction
     float restitution;        ///< coefficient of restitution
+    bool impose_friction;     ///< Impose the static_friction and sliding_friction over other materials.  //<vs_dsphchanges>: Add boolean variable 
 
   protected:
     ChContactMaterial();
